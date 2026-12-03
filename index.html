@@ -731,7 +731,11 @@ function mergeAll(final){
     }
   }
   cams=out; camsDirty=true;
-  if(final) selected=selected.filter(id=>cams.some(c=>c.id===id));
+  if(final){ const n0=selected.length; selected=selected.filter(id=>cams.some(c=>c.id===id));
+    // 已選的鏡頭不在目前載入的來源裡時一併移除，頂列「已選」與多畫面的數字保持一致
+    document.getElementById("selCount").textContent=selected.length;
+    const d=document.getElementById("mSel"); if(d){ d.textContent=selected.length; d.classList.toggle("show",selected.length>0); }
+    if(selected.length!==n0){ try{localStorage.setItem("globe-sel",JSON.stringify(selected));}catch(e){} } }
   trySharedCam(final);
   showCounts(); refreshLayer(); renderList(); renderTiles();
   if(RT.routes?.length) rebuildList(false);
